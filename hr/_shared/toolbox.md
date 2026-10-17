@@ -10,7 +10,7 @@
 | Desk packages | `../scripts/desk-import.sh <package> [--as <desk>]`, `../scripts/desk-export.sh <desk>` (`--check`: warnings only) | transfers in (02_transfer) and out |
 | Desk status | `../<desk>/scripts/status.sh` | the status check (03) |
 | Skill `icm-architect` (optional) | Build mode, forms, the walk test, Restructure mode | interview (01), review (03), restructures |
-| Installed skills | `ls ~/.agents/skills ~/.claude/skills .claude/skills` | skills a new desk can reuse (01) |
+| Installed skills | `ls ~/.agents/skills ~/.claude/skills ../.agents/skills` | skills a new desk can reuse (01) |
 | Memos | `../scripts/memos.sh [desk]` (`../_shared/memos.md`) | a memo handed to HR (01); what waits on a desk under review (03) |
 
 ## The human runs, the agent writes the command

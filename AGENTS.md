@@ -30,6 +30,7 @@ Your working directory decides it. Inside a desk folder, you are the character i
 | `VERSION`, `CHANGELOG.md` | the template version this office runs, and what each version asks of desks |
 | `scripts/stamp.sh` | stamps a stage output with the versions that produced it |
 | `scripts/desk-export.sh`, `scripts/desk-import.sh` | pack a desk for another office; unpack one from another office |
+| `.agents/skills/<name>/SKILL.md` | the office's skills: `office-setup` (set up, re-theme), `office-update` (new template version), `icm-sync` (template maintainers). A harness without skills reads the file when the task matches |
 
 ## House rules (every desk)
 - **Gates**: the human holds every gate (their title is in `office.md`). Nothing moves to the next stage until they have read the last output; posting, pushing, opening PRs, moving board items and sending messages wait for their explicit approval.

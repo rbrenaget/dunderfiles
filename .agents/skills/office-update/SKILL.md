@@ -23,7 +23,7 @@ Paths start at the office root. Chat in `office.md` `language`.
    - `staff.md` → take either side, then `scripts/staff.sh`.
    - `office.md` → keep this office's values; add any new field from the template with its default, and ask the user for its value when the default does not fit.
    - `hr/desk.md` → keep this office's cast fields (`character`, `role`, `voice`, `cast_from`); take the template's other fields.
-   - Generic files (`AGENTS.md`, `_shared/`, `_templates/`, `scripts/`, `themes/` shipped by the template, `hr/` factory, `.claude/skills/`) → take the template's version, unless the user changed the file on purpose: show both sides and let them choose. Office-specific rules belong in a desk or in `office.md`, so say so when you see one here.
+   - Generic files (`AGENTS.md`, `_shared/`, `_templates/`, `scripts/`, `themes/` shipped by the template, `hr/` factory, `.agents/skills/`) → take the template's version, unless the user changed the file on purpose: show both sides and let them choose. Office-specific rules belong in a desk or in `office.md`, so say so when you see one here.
    - A desk folder of this office never conflicts: the template ships none but `hr/`.
 4. `scripts/staff.sh`, `scripts/status.sh`, `python3 -m py_compile scripts/lib/office.py`. Every desk whose `template:` is older now shows "behind the office".
 

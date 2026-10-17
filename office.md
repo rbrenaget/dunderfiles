@@ -15,4 +15,4 @@ interface: 1                 # the desk ↔ office interface version, _shared/ic
 
 # This office
 
-Written by the skill `office-setup` (`.claude/skills/office-setup/`); run it again to change the theme or any field above. Desks read these fields, never copy them.
+Written by the skill `office-setup` (`.agents/skills/office-setup/`); run it again to change the theme or any field above. Desks read these fields, never copy them.

@@ -1,13 +1,12 @@
 # agent-office
 
-A multi-agent office for Claude Code (and any agent that reads `AGENTS.md`), built on [ICM](https://arxiv.org/abs/2603.16021): the folder structure is the agent architecture. Each **desk** is one agent, a self-contained folder with numbered stages, plain-markdown outputs and a human gate at the end of every stage. Each desk is played by a character from the theme you pick: The Office, any universe you name, or none at all.
+A multi-agent office for any coding agent that reads `AGENTS.md` (Claude Code, Codex, Cursor…), built on [ICM](https://arxiv.org/abs/2603.16021): the folder structure is the agent architecture. Each **desk** is one agent, a self-contained folder with numbered stages, plain-markdown outputs and a human gate at the end of every stage. Each desk is played by a character from the theme you pick: The Office, any universe you name, or none at all.
 
 ## Quickstart
 ```bash
 git clone <this repo> my-office && cd my-office
-claude
 ```
-Then ask: "set up the office". The skill `office-setup` asks for a theme, your title, languages and where memos go, writes `office.md`, and casts reception and HR. Next, open a session in `hr/` and describe some recurring work: HR interviews you, casts a character, and builds the desk.
+Open your agent there (`claude`, `codex`…) and ask: "set up the office". The skill `office-setup` asks for a theme, your title, languages and where memos go, writes `office.md`, and casts reception and HR. Next, open a session in `hr/` and describe some recurring work: HR interviews you, casts a character, and builds the desk.
 
 ## How it is laid out
 | Path | What it is |
@@ -21,7 +20,7 @@ Then ask: "set up the office". The skill `office-setup` asks for a theme, your t
 | `_templates/desk/` | the new-hire kit every desk starts from |
 | `hr/` | the one desk shipped: hires, reviews and transfers desks |
 | `scripts/` | `status.sh`, `memos.sh`, `staff.sh`, `stamp.sh`, `desk-export.sh`, `desk-import.sh` |
-| `.claude/skills/` | `office-setup` (setup, re-theming), `office-update` (new template version), `icm-sync` (template maintainers) |
+| `.agents/skills/` | `office-setup` (setup, re-theming), `office-update` (new template version), `icm-sync` (template maintainers); `.claude/skills` is a symlink to it for Claude Code |
 
 Only `office.md`, your desks (and the cast fields of `hr/desk.md`) and `staff.md` are specific to your office; everything else is the same in every copy.
 
@@ -50,6 +49,11 @@ Keep generic files untouched in an office (`_shared/`, `_templates/`, `scripts/`
 - **Files are the state**: status is derived from files (`scripts/status.sh`), never tracked by hand.
 - **In character in chat, plain in deliverables**: commits, PRs, docs and messages never carry the persona.
 - **Private data stays local**: each desk gitignores its product folders when they may hold customer data.
+
+## Harness compatibility
+- Entry points: `AGENTS.md` everywhere; `CLAUDE.md` (and each desk's) only imports `AGENTS.md`, `office.md`, `staff.md` or `desk.md` for Claude Code.
+- Skills follow the Agent Skills format (`SKILL.md` with `name` and `description`) in `.agents/skills/`; `.claude/skills` points there. A harness without skill support reads the `SKILL.md` that `AGENTS.md` names for the task.
+- On Windows, enable symlinks in git (`git config core.symlinks true`, Developer Mode) or copy `.agents/skills` to `.claude/skills`.
 
 ## Credits
 ICM: Van Clief & McDermott, *Interpretable Context Methodology: Folder Structure as Agent Architecture* (arXiv:2603.16021, MIT). The optional skill `icm-architect` goes deeper into the method.
