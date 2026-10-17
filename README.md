@@ -1,0 +1,55 @@
+# agent-office
+
+A multi-agent office for Claude Code (and any agent that reads `AGENTS.md`), built on [ICM](https://arxiv.org/abs/2603.16021): the folder structure is the agent architecture. Each **desk** is one agent, a self-contained folder with numbered stages, plain-markdown outputs and a human gate at the end of every stage. Each desk is played by a character from the theme you pick: The Office, any universe you name, or none at all.
+
+## Quickstart
+```bash
+git clone <this repo> my-office && cd my-office
+claude
+```
+Then ask: "set up the office". The skill `office-setup` asks for a theme, your title, languages and where memos go, writes `office.md`, and casts reception and HR. Next, open a session in `hr/` and describe some recurring work: HR interviews you, casts a character, and builds the desk.
+
+## How it is laid out
+| Path | What it is |
+|---|---|
+| `AGENTS.md` | reception: routes a request to the right desk; house rules |
+| `staff.md` | the staff table, generated from each `desk.md` by `scripts/staff.sh` |
+| `VERSION`, `CHANGELOG.md` | the template version, and what each version asks of desks |
+| `office.md` | **your** settings: theme, your name and title, languages, memos folder, notes vault |
+| `themes/` | cast sheets: `the-office`, `neutral`, `_template` for new universes |
+| `_shared/` | the office's rules: ICM digest, casting, persona, memos |
+| `_templates/desk/` | the new-hire kit every desk starts from |
+| `hr/` | the one desk shipped: hires, reviews and transfers desks |
+| `scripts/` | `status.sh`, `memos.sh`, `staff.sh`, `stamp.sh`, `desk-export.sh`, `desk-import.sh` |
+| `.claude/skills/` | `office-setup` (setup, re-theming), `office-update` (new template version), `icm-sync` (template maintainers) |
+
+Only `office.md`, your desks (and the cast fields of `hr/desk.md`) and `staff.md` are specific to your office; everything else is the same in every copy.
+
+## Moving a desk to another office
+A desk is portable by design:
+- its folder is named after its **job** (`support/`, `decks/`), never after its character;
+- its character lives only in `desk.md`, so another office recasts it in its own theme without touching any other file;
+- it reaches the rest of the office only through a small interface (`_shared/icm-rules.md` § Portability); anything else it needs is listed in `desk.md` § Needs.
+
+```bash
+scripts/desk-export.sh support          # exports/support.desk.tgz: factory only; product, gitignored files and secrets stay home
+scripts/desk-import.sh support.desk.tgz # in the other office; then open hr/ to recast it and check its needs
+```
+
+## Versions and updates
+- `VERSION` is the template version the office runs; `CHANGELOG.md` says, for each version, what changed and what desks must do (§ Desk migration).
+- Each `desk.md` carries the desk's own revision (`version`) and the template version it conforms to (`template`).
+- Every stage output is stamped (`scripts/stamp.sh`) with `desk_version`, `office_version` and `model`: any result can be traced to the contracts and the model that produced it. `scripts/stamp.sh --check` lists unstamped outputs and drafts made by an older version.
+- **Update an office**: skill `office-update`. It merges the new template version (generic files only), then HR reviews each desk against the § Desk migration items it missed.
+- **Follow the method**: skill `icm-sync`, in the template repo. It compares `_shared/icm-rules.md` with upstream ICM `_core/CONVENTIONS.md` (the commit it follows is in the digest's frontmatter) and cuts a new version.
+
+Keep generic files untouched in an office (`_shared/`, `_templates/`, `scripts/`, `hr/` factory, skills): office-specific rules go in a desk or in `office.md`, so updates merge without conflicts.
+
+## Principles
+- **Gates**: nothing moves to the next stage until you have read the last output; nothing is posted, pushed or sent without your approval.
+- **Files are the state**: status is derived from files (`scripts/status.sh`), never tracked by hand.
+- **In character in chat, plain in deliverables**: commits, PRs, docs and messages never carry the persona.
+- **Private data stays local**: each desk gitignores its product folders when they may hold customer data.
+
+## Credits
+ICM: Van Clief & McDermott, *Interpretable Context Methodology: Folder Structure as Agent Architecture* (arXiv:2603.16021, MIT). The optional skill `icm-architect` goes deeper into the method.

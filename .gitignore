@@ -1,0 +1,12 @@
+# Each desk's own .gitignore keeps its private data local (customer tickets, proprietary assets).
+.DS_Store
+.env
+*.env
+.env.*
+__pycache__/
+
+# Desk packages made by scripts/desk-export.sh
+exports/
+
+# Obsidian per-device UI state, if the office is opened as a vault
+.obsidian/workspace*.json
