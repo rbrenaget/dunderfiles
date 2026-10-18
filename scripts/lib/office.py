@@ -165,7 +165,7 @@ def cmd_status(args):
     if office.get("theme", "none") == "none":
         print("== office not set up: run the skill office-setup (theme: none in office.md)\n")
     current = office_version()
-    print("== agent-office %s\n" % current)
+    print("== dunderfiles %s\n" % current)
     for desk in desks():
         d = frontmatter(desk / "desk.md")
         print("== %s/  %s: %s  [v%s, template %s]" % (desk.name, cast_label(d), d.get("job", "?"),

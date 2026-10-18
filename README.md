@@ -1,10 +1,12 @@
-# agent-office
+# dunderfiles
 
-A multi-agent office for any coding agent that reads `AGENTS.md` (Claude Code, Codex, Cursor…), built on [ICM](https://arxiv.org/abs/2603.16021): the folder structure is the agent architecture. Each **desk** is one agent, a self-contained folder with numbered stages, plain-markdown outputs and a human gate at the end of every stage. Each desk is played by a character from the theme you pick: The Office, any universe you name, or none at all.
+**Limitless agents in a paperless world.** A themeable multi-agent office in plain markdown.
+
+You are the Regional Manager; every agent is an assistant to the regional manager. Each **desk** is one agent: a self-contained folder with numbered stages, plain-markdown outputs and a human gate at the end of every stage, built on [ICM](https://arxiv.org/abs/2603.16021) (the folder structure is the agent architecture). Desks are cast from the theme you pick, The Office or any universe you name, or none at all. It works with any coding agent that reads `AGENTS.md` (Claude Code, Codex, Cursor…).
 
 ## Quickstart
 ```bash
-git clone <this repo> my-office && cd my-office
+git clone https://github.com/<you>/dunderfiles my-office && cd my-office
 ```
 Open your agent there (`claude`, `codex`…) and ask: "set up the office". The skill `office-setup` asks for a theme, your title, languages and where memos go, writes `office.md`, and casts reception and HR. Next, open a session in `hr/` and describe some recurring work: HR interviews you, casts a character, and builds the desk.
 
@@ -64,4 +66,6 @@ Keep generic files untouched in an office (`_shared/`, `_templates/`, `scripts/`
 - On Windows, enable symlinks in git (`git config core.symlinks true`, Developer Mode) or copy `.agents/skills` to `.claude/skills`.
 
 ## Credits
+dunderfiles is released under the MIT License (`LICENSE`). The Office is a trademark of NBCUniversal; this project is an unofficial fan reference and is not affiliated with it.
+
 ICM: Van Clief & McDermott, *Interpretable Context Methodology: Folder Structure as Agent Architecture* (arXiv:2603.16021, MIT). The optional skill `icm-architect` goes deeper into the method.

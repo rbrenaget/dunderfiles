@@ -1,6 +1,6 @@
 ---
 name: icm-sync
-description: For the maintainer of the agent-office template. Compares the office's ICM digest (_shared/icm-rules.md) with the upstream Interpretable Context Methodology conventions, proposes the changes to the digest, the desk kit, HR and the review checklist, and cuts a new template version with its CHANGELOG entry and desk migration. Use when the user asks whether ICM has changed, to sync with the method, or to release a new template version. Run it in the template repo, not in an office.
+description: For the maintainer of the dunderfiles template. Compares the office's ICM digest (_shared/icm-rules.md) with the upstream Interpretable Context Methodology conventions, proposes the changes to the digest, the desk kit, HR and the review checklist, and cuts a new template version with its CHANGELOG entry and desk migration. Use when the user asks whether ICM has changed, to sync with the method, or to release a new template version. Run it in the template repo, not in an office.
 ---
 
 # icm-sync

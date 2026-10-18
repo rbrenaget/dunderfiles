@@ -241,12 +241,13 @@ def convert(src, dst):
             dst.write_text(md, encoding="utf-8")
             return "defuddle"
     if which("docling"):
-        with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(["docling", str(src), "--to", "md", "--output", tmp], capture_output=True, text=True)
-            produced = sorted(Path(tmp).rglob("*.md"))
-            if produced:
-                dst.write_text(produced[0].read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
-                return "docling"
+        for cmd in (["docling", "convert"], ["docling"]):  # docling ≥ 2.1xx has a `convert` subcommand; older ones take the file directly
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run(cmd + [str(src), "--to", "md", "--output", tmp], capture_output=True, text=True)
+                produced = sorted(Path(tmp).rglob("*.md"))
+                if produced:
+                    dst.write_text(produced[0].read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+                    return "docling"
     if which("markitdown"):
         md = run(["markitdown", str(src)])
         if md:
@@ -798,7 +799,7 @@ def cmd_reuse(args):
 
 
 HOOK = """#!/bin/sh
-# agent-office: heal the library before each commit (scripts/library.sh hook). Remove this file to stop.
+# dunderfiles: heal the library before each commit (scripts/library.sh hook). Remove this file to stop.
 root="$(git rev-parse --show-toplevel)"
 "$root/scripts/library.sh" heal --quiet --stage
 """
@@ -810,7 +811,7 @@ def cmd_hook(args):
         sys.exit("the office is not a git repository")
     hook = Path(out.stdout.strip())
     hook = hook if hook.is_absolute() else ROOT / hook
-    if hook.exists() and "agent-office: heal the library" not in hook.read_text():
+    if hook.exists() and "dunderfiles: heal the library" not in hook.read_text():
         sys.exit("a different pre-commit hook exists at %s: add `scripts/library.sh heal --quiet --stage` to it by hand" % hook)
     hook.parent.mkdir(parents=True, exist_ok=True)
     hook.write_text(HOOK)

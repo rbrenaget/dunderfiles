@@ -26,4 +26,4 @@ Every entry has the same sections. **Desk migration** is what HR walks, per desk
 ### ICM
 - Digest `_shared/icm-rules.md` written against upstream `_core/CONVENTIONS.md` at `2af74c5d65d2` (2026-03-04), not yet compared line by line (`icm_compared: never`).
 ### Desk migration
-- none (first version). A desk built before agent-office follows `hr/stages/03_performance-review` against the full checklist, gets `version: 1` and `template: 0.1.0`, and its outputs made before stamps exist are marked by hand: `desk_version: legacy`, `office_version: legacy`, `model: unknown`.
+- none (first version). A desk built before dunderfiles follows `hr/stages/03_performance-review` against the full checklist, gets `version: 1` and `template: 0.1.0`, and its outputs made before stamps exist are marked by hand: `desk_version: legacy`, `office_version: legacy`, `model: unknown`.

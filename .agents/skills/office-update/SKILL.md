@@ -1,6 +1,6 @@
 ---
 name: office-update
-description: Update an existing agent office to a newer version of the agent-office template, then bring each desk up to it through HR reviews. Use when the user asks to update, upgrade or sync their office with the template, when scripts/status.sh says a desk is behind the office, or when a desk arriving from another office needs a newer template version.
+description: Update an existing agent office to a newer version of the dunderfiles template, then bring each desk up to it through HR reviews. Use when the user asks to update, upgrade or sync their office with the template, when scripts/status.sh says a desk is behind the office, or when a desk arriving from another office needs a newer template version.
 ---
 
 # office-update
@@ -19,7 +19,7 @@ Paths start at the office root. Chat in `office.md` `language`.
 
 **Gate A**: the user approves the merge.
 
-3. `git merge --no-ff template/main -m "Update agent-office <old> → <new>"` (needs the user's go-ahead for the commit; the gate above counts if they approved the merge knowingly). Conflicts, by file:
+3. `git merge --no-ff template/main -m "Update dunderfiles <old> → <new>"` (needs the user's go-ahead for the commit; the gate above counts if they approved the merge knowingly). Conflicts, by file:
    - `staff.md` → take either side, then `scripts/staff.sh`.
    - `office.md` → keep this office's values; add any new field from the template with its default, and ask the user for its value when the default does not fit.
    - `hr/desk.md` → keep this office's cast fields (`character`, `role`, `voice`, `cast_from`); take the template's other fields.

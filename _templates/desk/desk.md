@@ -9,7 +9,7 @@ voice: ""                             # 3–6 words, from the cast sheet
 cast_from: ""                         # the theme the character comes from
 units: {{UNITS_DIR}}                  # the product folder: never exported
 version: 1                            # this desk's factory revision: +1 on every change to it (contracts, templates, _shared/, scripts/)
-template: {{TEMPLATE_VERSION}}        # the agent-office version this desk conforms to (../VERSION when it was last built or reviewed)
+template: {{TEMPLATE_VERSION}}        # the dunderfiles version this desk conforms to (../VERSION when it was last built or reviewed)
 interface: 1                          # the office interface this desk expects, _shared/icm-rules.md § Portability
 ---
 

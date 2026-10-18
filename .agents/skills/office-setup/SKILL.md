@@ -1,11 +1,11 @@
 ---
 name: office-setup
-description: Set up or re-theme this agent office. Picks the theme the desks are cast from (The Office, neutral, or any universe the user names: a series, film, book, game, historical period), writes office.md, casts reception, HR and the librarian, recasts every desk, and sets the optional library sync and publication. Use when office.md says theme none, on a fresh clone of agent-office, or when the user wants to change the theme, the office name, their title, the languages or where memos go.
+description: Set up or re-theme this agent office. Picks the theme the desks are cast from (The Office, neutral, or any universe the user names: a series, film, book, game, historical period), writes office.md, casts reception, HR and the librarian, recasts every desk, and sets the optional library sync and publication. Use when office.md says theme none, on a fresh clone of dunderfiles, or when the user wants to change the theme, the office name, their title, the languages or where memos go.
 ---
 
 # office-setup
 
-Turns a fresh copy of agent-office into the user's office, or re-themes an existing one. It writes `office.md`, at most one new `themes/<slug>/cast.md`, the cast fields of each desk's `desk.md` (`character`, `role`, `voice`, `cast_from`), and the staff table through `scripts/staff.sh`. Nothing else: no desk folder is renamed, no other desk file is touched (`_shared/casting.md` rule 5).
+Turns a fresh copy of dunderfiles into the user's office, or re-themes an existing one. It writes `office.md`, at most one new `themes/<slug>/cast.md`, the cast fields of each desk's `desk.md` (`character`, `role`, `voice`, `cast_from`), and the staff table through `scripts/staff.sh`. Nothing else: no desk folder is renamed, no other desk file is touched (`_shared/casting.md` rule 5).
 
 Paths below start at the office root. Chat with the user in their language from the first message; files stay in English unless they choose otherwise.
 
@@ -51,4 +51,4 @@ Copy `themes/_template/cast.md` to `themes/<slug>/cast.md` (`<slug>`: kebab-case
 - Answer as the receptionist, in character (or plain with `persona: off`): one line greeting the user by name and title, naming the desks on duty.
 
 ## 7. Hand over
-Tell the user, in a few lines: what was written, how to hire a first desk (open a session in `hr/`, describe the recurring work), how to bring a desk from another office (`scripts/desk-import.sh <package>`, then HR). Offer `git add -A && git commit` and wait for their yes; never push. If `origin` is the agent-office template, offer `git remote rename origin template` so the skill `office-update` can fetch new versions later, and let the user add their own `origin`.
+Tell the user, in a few lines: what was written, how to hire a first desk (open a session in `hr/`, describe the recurring work), how to bring a desk from another office (`scripts/desk-import.sh <package>`, then HR). Offer `git add -A && git commit` and wait for their yes; never push. If `origin` is the dunderfiles template, offer `git remote rename origin template` so the skill `office-update` can fetch new versions later, and let the user add their own `origin`.
