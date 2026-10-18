@@ -18,11 +18,19 @@ Open your agent there (`claude`, `codex`…) and ask: "set up the office". The s
 | `themes/` | cast sheets: `the-office`, `neutral`, `_template` for new universes |
 | `_shared/` | the office's rules: ICM digest, casting, persona, memos |
 | `_templates/desk/` | the new-hire kit every desk starts from |
-| `hr/` | the one desk shipped: hires, reviews and transfers desks |
-| `scripts/` | `status.sh`, `memos.sh`, `staff.sh`, `stamp.sh`, `desk-export.sh`, `desk-import.sh` |
+| `hr/` | hires, reviews and transfers desks |
+| `librarian/`, `library/` | the office library and the desk that keeps it: any files in, classified, indexed, filed, self-healing |
+| `scripts/` | `status.sh`, `memos.sh`, `staff.sh`, `stamp.sh`, `library.sh`, `desk-export.sh`, `desk-import.sh` |
 | `.agents/skills/` | `office-setup` (setup, re-theming), `office-update` (new template version), `icm-sync` (template maintainers); `.claude/skills` is a symlink to it for Claude Code |
 
 Only `office.md`, your desks (and the cast fields of `hr/desk.md`) and `staff.md` are specific to your office; everything else is the same in every copy.
+
+## The library
+A second brain shared by every desk, in plain markdown (`_shared/library.md`):
+- **Any files in**: point the librarian at a folder; `scripts/library.sh ingest` converts what it can (docling, defuddle, pandoc or markitdown, whichever is installed), rules place known patterns for free, a small model classifies the rest, and you approve the batch before anything is filed. Originals are never touched.
+- **Self-healing**: `scripts/library.sh heal` finds broken links again (by id, alias or former path), records moves, marks stale notes and rebuilds the indexes; `scripts/library.sh hook` runs it before every commit. Reorganisations (merges, splits, sub-folders) come as one lot to approve; deletions always need their own yes.
+- **At any size**: a root index of shelves, one index per shelf, and `scripts/library.sh find` for search, so no step loads the whole library.
+- **Optional**: sync to a private git remote and an HTML site (Quartz, behind Tailscale or Cloudflare Access), chosen in `office-setup`.
 
 ## Moving a desk to another office
 A desk is portable by design:

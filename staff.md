@@ -5,3 +5,4 @@
 | Desk | Character | Job | Transfer here when |
 |---|---|---|---|
 | `hr/` | not cast yet | hires new desks, reviews them, and moves desks between offices | recurring work no desk covers; a desk to review or restructure; a desk to export or import |
+| `librarian/` | not cast yet | classifies, indexes and files any set of files into the office library, and keeps it healthy and organised | files or a folder to file; notes waiting in the library inbox; a library check-up or reorganisation |

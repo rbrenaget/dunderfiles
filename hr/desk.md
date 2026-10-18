@@ -9,7 +9,7 @@ voice: ""
 cast_from: ""
 units: personnel
 version: 1
-template: 0.1.0
+template: 0.2.0
 interface: 1
 ---
 

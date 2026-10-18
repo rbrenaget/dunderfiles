@@ -6,6 +6,19 @@ Versioning: **major** when desks must change before they work again (the interfa
 
 Every entry has the same sections. **Desk migration** is what HR walks, per desk, in `03_performance-review` (skill `office-update`); "none" when desks have nothing to do.
 
+## 0.2.0 — 2026-10-18
+### Changed
+- The office library (`library/`, rules in `_shared/library.md`): one shared shelf of markdown notes with typed frontmatter, a lifecycle (draft → proposed → validated → stale → superseded/archived), generated indexes, an append-only `log.md` and `redirects.md`.
+- `scripts/library.sh`: ingest any file or folder (converters used when installed: docling, defuddle, pandoc, markitdown), file approved batches, heal (links found again by id, alias or former path; moves recorded; stale notes; indexes), find, lint (broken links, personal data, orphans, duplicates, oversized shelves), move, rename, reuse, and a pre-commit hook that heals before every commit.
+- New desk `librarian/`: `01_ingest` → `02_file`, and `03_reorganize` for reorganisation lots. Rules place what they can, a small model classifies the rest, the main model only does synthesis.
+- `office.md`: `library`, `sync` and `publish` fields; `office-setup` asks for them, sync and publication stay optional and off by default.
+- `scripts/status.sh` reports the library; the interface (`_shared/icm-rules.md` § Portability) adds `library/` and `scripts/library.sh`.
+### ICM
+- none
+### Desk migration
+- Knowledge that outlives a unit (cards, how-tos, decisions) is proposed in `library/inbox/` (`_shared/library.md` § Proposing to it) instead of a desk-only shelf; a desk that keeps its own shelf says why in its `AGENTS.md` (private data, for instance).
+- A stage that looks knowledge up reads `library/index.md` or `scripts/library.sh find`, and logs what helped with `scripts/library.sh reuse <id> --desk <desk>`.
+
 ## 0.1.0 — 2026-10-17
 ### Changed
 - First version, extracted from a working office: themes, `office-setup`, HR with transfers, desk portability, versions and output stamps.

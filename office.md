@@ -10,6 +10,9 @@ language: en                 # chat with the human
 deliverables_language: en    # files that leave the office: comments, PRs, docs, messages
 memos: memos                 # memos folder: workspace-relative, or an absolute path (a notes vault)
 brain: none                  # optional notes vault the desks may read (absolute path), or none
+library: library             # the office library (_shared/library.md): workspace-relative, or an absolute path
+sync: none                   # none | git (a private remote; every push waits for the human)
+publish: none                # none | quartz-tailscale | quartz-cloudflare (_shared/library.md § Sync and publication)
 interface: 1                 # the desk ↔ office interface version, _shared/icm-rules.md § Portability
 ---
 

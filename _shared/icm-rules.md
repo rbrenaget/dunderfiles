@@ -53,7 +53,7 @@ Every `stages/NN_name/CONTEXT.md`, in this order:
 2. **Gates**: each stage ends at one human check. Outputs move `draft` → `approved` (a desk may add a final state, such as `posted`). This is the one deliberate repeat: every desk restates it in its own never-bend list, so a tool that loads only the desk's `AGENTS.md` still stops at gates.
 3. **Edit surface**: outputs are plain markdown; the next stage reads whatever the human saved.
 4. **Factory vs product**: stable rules in `_shared/` and shelves, per-unit work in `<units>/`. Contracts point at the factory; the factory never points at a stage; no desk points into another desk.
-5. **One home per fact**: link instead of copying. Desk facts live in the desk, office facts in `../office.md` and `../_shared/`, team process in its own source (Notion…), mirrored as a digest that names the source and defers to it.
+5. **One home per fact**: link instead of copying. Desk facts live in the desk, office facts in `../office.md` and `../_shared/`, knowledge shared across desks in `../library/`, team process in its own source (Notion…), mirrored as a digest that names the source and defers to it.
 6. **Status is derived** from files by `scripts/status.sh`, never tracked by hand.
 7. **Generated files** (`INDEX.md`, the staff table) say they are generated and are rebuilt by their script.
 8. **Copy, don't start blank**: a new unit is a copy of `_templates/`; a new desk is a copy of `../_templates/desk/`.
@@ -71,6 +71,7 @@ A desk is a folder another office can import with `../scripts/desk-import.sh`. I
 | `../office.md` | the human's name and title, languages, memos folder, brain |
 | `../staff.md` | who else works here (reception routes, memos address desks) |
 | `../VERSION`, `../CHANGELOG.md`, `../scripts/stamp.sh` | versions, desk migrations, output stamps |
+| `../library/` (index, shelves, `inbox/`), `../scripts/library.sh find`, `reuse` | the shared library: read, search, propose (`library.md`) |
 | `../_shared/` (`persona.md`, `casting.md`, `memos.md`, `icm-rules.md`) | how to play, cast, hand work on, be built |
 | `../_templates/memo.md`, `../scripts/memos.sh`, `../scripts/status.sh` | writing and listing memos, office status |
 | `../<desk>/`, `../_templates/desk/`, `../themes/`, `../scripts/staff.sh`, `../scripts/desk-*.sh` | HR only: it builds, reviews and moves the other desks |

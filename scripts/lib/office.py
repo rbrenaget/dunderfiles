@@ -25,6 +25,7 @@ INTERFACE = [
     "AGENTS.md", "office.md", "staff.md", "VERSION", "CHANGELOG.md",
     "_shared",
     "_templates/memo.md", "scripts/memos.sh", "scripts/status.sh", "scripts/stamp.sh",
+    "library", "scripts/library.sh",
     # HR only: it builds, reviews and moves the other desks
     "<desk>", "_templates/desk", "themes", "scripts/staff.sh", "scripts/desk-export.sh", "scripts/desk-import.sh",
 ]
@@ -183,6 +184,15 @@ def cmd_status(args):
                 print("   status.sh failed")
         else:
             print("   no executable scripts/status.sh")
+        print()
+    try:
+        from library import summary
+        lib = summary()
+    except Exception as e:  # the library must never break the office status
+        lib = "unreadable (%s)" % e
+    if lib:
+        print("== Library  (_shared/library.md)")
+        print("   " + (lib if isinstance(lib, str) else "%d notes, %d stale, %d proposals in the inbox: scripts/library.sh lint" % lib))
         print()
     print("== Memos waiting  (_shared/memos.md)")
     print("\n".join("   " + line for line in memo_lines()))

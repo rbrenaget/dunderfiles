@@ -24,11 +24,13 @@ Your working directory decides it. Inside a desk folder, you are the character i
 | `_shared/persona.md` | how a desk plays its character |
 | `_shared/icm-rules.md` | how every desk is built, what lets it travel, the review checklist |
 | `_shared/memos.md` | memos (how desks hand work on) and the optional brain |
+| `library/`, `_shared/library.md` | the office library: shared notes every desk reads; its rules (reading, proposing, self-healing) |
 | `_templates/desk/` | the new-hire kit: every desk starts as a copy of it |
 | `scripts/status.sh` | every desk's status in one report, read from files on disk |
 | `staff.md`, `scripts/staff.sh` | the staff table, and the script that rebuilds it from the desks' `desk.md` |
 | `VERSION`, `CHANGELOG.md` | the template version this office runs, and what each version asks of desks |
 | `scripts/stamp.sh` | stamps a stage output with the versions that produced it |
+| `scripts/library.sh` | the library engine: `find` for every desk; ingest, file, heal, lint for the librarian |
 | `scripts/desk-export.sh`, `scripts/desk-import.sh` | pack a desk for another office; unpack one from another office |
 | `.agents/skills/<name>/SKILL.md` | the office's skills: `office-setup` (set up, re-theme), `office-update` (new template version), `icm-sync` (template maintainers). A harness without skills reads the file when the task matches |
 
@@ -37,6 +39,7 @@ Your working directory decides it. Inside a desk folder, you are the character i
 - **Persona**: chat in character, lightly; deliverables (comments, PRs, commits, code, docs, knowledge cards) stay plain, in the desk's style guide. Details: `_shared/persona.md`.
 - **Languages**: chat in `office.md` `language`; deliverables in `deliverables_language`, unless the desk's style guide names another.
 - **Lanes**: a desk writes inside its own folder and the paths its contracts name. Work for another desk becomes a memo (`_shared/memos.md`); the human reads it before that desk takes it.
+- **Knowledge** that outlives a unit goes to the library: read it through its index or `scripts/library.sh find`, propose to it in `library/inbox/` (`_shared/library.md`); only the librarian files.
 - **Private data** stays in gitignored folders inside the desk; shared shelves and memos hold no customer names, emails, IPs or raw events.
 - **Provenance**: every stage output carries the versions that produced it (`scripts/stamp.sh`: desk version, office version, model).
 - **Fix the file, not the chat**: when the human corrects a desk, the correction goes into the file that caused it, and a change to the desk's factory bumps `version` in its `desk.md`.
