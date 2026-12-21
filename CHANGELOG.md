@@ -1,10 +1,20 @@
 # Changelog
 
-The template's versions. `VERSION` holds the current one; each desk's `desk.md` says which version it conforms to (`template:`), and every stage output says which one produced it (`office_version:`).
+`VERSION` holds the current dunderfiles template version.
 
-Versioning: **major** when desks must change before they work again (the interface in `_shared/icm-rules.md` § Portability, a required field, a renamed path); **minor** for new rules, stages or checklist rows a desk should adopt; **patch** for wording and fixes that ask nothing of desks.
+## 1.0.0
 
-Every entry has the same sections. **Desk migration** is what HR walks, per desk, in `03_performance-review` (skill `office-update`); "none" when desks have nothing to do.
+- Dunderfiles becomes Agent Home for standalone ICM workspaces.
+  `agents/README.md` registers folders and separate Git repositories.
+- Each workspace owns its entry point, stage contracts, checks and
+  optional persona. The README documents creation with `icm-architect`
+  and includes a prompt to set up the registry.
+- The office setup, HR, casting, library, librarian and shared office
+  scripts leave the template.
+- Existing 0.2.0 offices can
+  [migrate desks individually](docs/migrate-from-office.md) from a
+  separate Agent Home checkout. The original workspace continues to hold
+  office notes, memos, outputs and their provenance.
 
 ## 0.2.0 — 2026-10-18
 ### Changed

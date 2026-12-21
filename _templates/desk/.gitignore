@@ -1,7 +1,0 @@
-# {{UNITS_DIR}}/ is the product. It stays local when it may hold customer data; delete the two lines below only if the job description says it is shareable.
-{{UNITS_DIR}}/*
-!{{UNITS_DIR}}/.gitkeep
-.DS_Store
-.env
-*.env
-.env.*

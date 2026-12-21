@@ -1,2 +1,0 @@
-@desk.md
-@AGENTS.md
